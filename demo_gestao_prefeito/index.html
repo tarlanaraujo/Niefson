@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGI - Sistema Integrado de Gestão Inteligente & Ouvidoria 360° | Demonstração para Prefeito</title>
+    <meta name="description" content="Demonstrativo executivo para Prefeitos do Sistema Integrado de Gestão com IA, Ouvidoria Omnichannel e Prognósticos Estratégicos.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Glow Effects -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <!-- Top Executive Navigation Bar -->
+    <header class="executive-header">
+        <div class="header-brand">
+            <div class="brand-logo">
+                <span class="logo-icon">🏛️</span>
+                <div class="logo-text">
+                    <h1>SIGI <span>GOV IA</span></h1>
+                    <p>Gestão de Prefeito & Ouvidoria Cidadã 360°</p>
+                </div>
+            </div>
+            <div class="badge-project">
+                <span class="pulse-dot"></span> PROJETO EM DESENVOLVIMENTO • DEMONSTRATIVO EXECUTIVO
+            </div>
+        </div>
+
+        <div class="header-controls">
+            <div class="district-selector">
+                <label for="district-select">📍 Filtro Territorial:</label>
+                <select id="district-select" onchange="filterByDistrict(this.value)">
+                    <option value="todos">Todos os Distritos / Município Integral</option>
+                    <option value="centro">Distrito Sede (Centro e Bairros)</option>
+                    <option value="norte">Distrito Norte (Zona Industrial)</option>
+                    <option value="sul">Distrito Sul (Área Agrícola/Rural)</option>
+                    <option value="leste">Distrito Leste (Polo Universitário)</option>
+                </select>
+            </div>
+            <div class="live-clock" id="live-clock">
+                <span class="clock-icon">⏳</span> 22 Jul 2026 | 14:00:00
+            </div>
+            <button class="btn-report-quick" onclick="openReportModal()">
+                📄 Gerar Resumo Executivo
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Application Container -->
+    <main class="app-container">
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" onclick="switchTab('dashboard')" id="tab-btn-dashboard">
+                <span class="tab-icon">📊</span>
+                <span class="tab-label">Visão Executiva (KPIs & Gabinete)</span>
+            </button>
+            <button class="tab-btn" onclick="switchTab('ouvidoria')" id="tab-btn-ouvidoria">
+                <span class="tab-icon">🎙️</span>
+                <span class="tab-label">Ouvidoria Cidadã & IA Triagem</span>
+                <span class="badge-counter" id="badge-novas">3 Novas</span>
+            </button>
+            <button class="tab-btn" onclick="switchTab('secretarias')" id="tab-btn-secretarias">
+                <span class="tab-icon">🏢</span>
+                <span class="tab-label">Gestão por Secretarias</span>
+            </button>
+            <button class="tab-btn" onclick="switchTab('prognosticos')" id="tab-btn-prognosticos">
+                <span class="tab-icon">🧠</span>
+                <span class="tab-label">IA Estratégica & Prognósticos</span>
+                <span class="badge-ai">IA Ativa</span>
+            </button>
+        </nav>
+
+        <!-- TAB 1: DASHBOARD EXECUTIVO DO PREFEITO -->
+        <section id="tab-dashboard" class="tab-content active">
+            <div class="welcome-banner">
+                <div class="welcome-text">
+                    <h2>Bem-vindo, Senhor Prefeito! 👋</h2>
+                    <p>Aqui está o termômetro em tempo real da sua gestão. <strong>"Tudo o que é medido, pode ser gerenciado e aprimorado."</strong> A Inteligência Artificial captou, classificou e organizou todas as demandas do município para tomada de decisão ágil.</p>
+                </div>
+                <div class="welcome-stats-highlight">
+                    <div class="highlight-item">
+                        <span>Tempo Médio de Resposta</span>
+                        <strong>14h <small class="trend-up">↓ 78% mais rápido</small></strong>
+                    </div>
+                    <div class="highlight-item">
+                        <span>Eficiência das Secretarias</span>
+                        <strong>91.4% <small class="trend-up">↑ Alta</small></strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI Cards Grid -->
+            <div class="kpi-grid">
+                <div class="kpi-card card-blue">
+                    <div class="kpi-header">
+                        <span>Demandas Captadas (Mês)</span>
+                        <div class="kpi-icon">📥</div>
+                    </div>
+                    <div class="kpi-value" id="kpi-total">1.482</div>
+                    <div class="kpi-footer">
+                        <span class="tag-positive">+14% vs. mês anterior</span>
+                        <span>Omnichannel Integral</span>
+                    </div>
+                    <div class="kpi-progress"><div class="progress-bar" style="width: 85%;"></div></div>
+                </div>
+
+                <div class="kpi-card card-emerald">
+                    <div class="kpi-header">
+                        <span>Índice de Resolução (Concluídas)</span>
+                        <div class="kpi-icon">✅</div>
+                    </div>
+                    <div class="kpi-value" id="kpi-resolved">87,4%</div>
+                    <div class="kpi-footer">
+                        <span class="tag-positive">Meta atingida (85%)</span>
+                        <span>1.295 resolvidas</span>
+                    </div>
+                    <div class="kpi-progress"><div class="progress-bar" style="width: 87%;"></div></div>
+                </div>
+
+                <div class="kpi-card card-purple">
+                    <div class="kpi-header">
+                        <span>Triagem Automática por IA</span>
+                        <div class="kpi-icon">⚡</div>
+                    </div>
+                    <div class="kpi-value" id="kpi-ai-speed">12 seg</div>
+                    <div class="kpi-footer">
+                        <span class="tag-info">Antes: 3 a 5 dias úteis</span>
+                        <span>100% categorizadas</span>
+                    </div>
+                    <div class="kpi-progress"><div class="progress-bar" style="width: 98%;"></div></div>
+                </div>
+
+                <div class="kpi-card card-amber">
+                    <div class="kpi-header">
+                        <span>Satisfação do Cidadão (NPS)</span>
+                        <div class="kpi-icon">🌟</div>
+                    </div>
+                    <div class="kpi-value" id="kpi-satisfaction">92%</div>
+                    <div class="kpi-footer">
+                        <span class="tag-positive">Sentimento positivo</span>
+                        <span>Análise de áudio/texto</span>
+                    </div>
+                    <div class="kpi-progress"><div class="progress-bar" style="width: 92%;"></div></div>
+                </div>
+            </div>
+
+            <!-- Charts and Breakdown Section -->
+            <div class="dashboard-grid-2">
+                <!-- Demand Distribution by Secretariat -->
+                <div class="panel card-panel">
+                    <div class="panel-header">
+                        <h3>📊 Distribuição de Demandas por Secretaria</h3>
+                        <span class="panel-subtitle">Classificação em tempo real pela Inteligência Artificial</span>
+                    </div>
+                    <div class="secretariat-bars">
+                        <div class="sec-bar-item">
+                            <div class="sec-info">
+                                <span>🚧 Secretaria de Infraestrutura e Obras</span>
+                                <strong>42% (622 demandas)</strong>
+                            </div>
+                            <div class="sec-progress-bg"><div class="sec-progress-fill fill-infra" style="width: 42%;"></div></div>
+                        </div>
+                        <div class="sec-bar-item">
+                            <div class="sec-info">
+                                <span>🏥 Secretaria de Saúde (Postos e UBS)</span>
+                                <strong>28% (415 demandas)</strong>
+                            </div>
+                            <div class="sec-progress-bg"><div class="sec-progress-fill fill-saude" style="width: 28%;"></div></div>
+                        </div>
+                        <div class="sec-bar-item">
+                            <div class="sec-info">
+                                <span>🎓 Secretaria de Educação e Creches</span>
+                                <strong>15% (222 demandas)</strong>
+                            </div>
+                            <div class="sec-progress-bg"><div class="sec-progress-fill fill-edu" style="width: 15%;"></div></div>
+                        </div>
+                        <div class="sec-bar-item">
+                            <div class="sec-info">
+                                <span>💡 Iluminação Pública e Serviços Urbanos</span>
+                                <strong>10% (148 demandas)</strong>
+                            </div>
+                            <div class="sec-progress-bg"><div class="sec-progress-fill fill-ilum" style="width: 10%;"></div></div>
+                        </div>
+                        <div class="sec-bar-item">
+                            <div class="sec-info">
+                                <span>🌱 Meio Ambiente e Limpeza Urbana</span>
+                                <strong>5% (75 demandas)</strong>
+                            </div>
+                            <div class="sec-progress-bg"><div class="sec-progress-fill fill-meio" style="width: 5%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Captação Omnichannel & QR Code -->
+                <div class="panel card-panel">
+                    <div class="panel-header">
+                        <h3>📱 Captação Integral de Demandas</h3>
+                        <span class="panel-subtitle">Como o cidadão chega até o Gabinete</span>
+                    </div>
+                    <div class="channels-list">
+                        <div class="channel-item">
+                            <div class="channel-icon icon-wpp">💬</div>
+                            <div class="channel-details">
+                                <h4>WhatsApp & IA Chatbot</h4>
+                                <p>Cidadão envia áudio ou texto pelo celular</p>
+                            </div>
+                            <div class="channel-stat">54%</div>
+                        </div>
+                        <div class="channel-item">
+                            <div class="channel-icon icon-qr">🤳</div>
+                            <div class="channel-details">
+                                <h4>Totens & QR Code Físico</h4>
+                                <p>Fixados em Postos de Saúde, Praças e Escolas</p>
+                            </div>
+                            <div class="channel-stat">26%</div>
+                        </div>
+                        <div class="channel-item">
+                            <div class="channel-icon icon-web">🌐</div>
+                            <div class="channel-details">
+                                <h4>Portal Web da Ouvidoria</h4>
+                                <p>Acesso via computador ou tablet institucional</p>
+                            </div>
+                            <div class="channel-stat">12%</div>
+                        </div>
+                        <div class="channel-item">
+                            <div class="channel-icon icon-presencial">🏛️</div>
+                            <div class="channel-details">
+                                <h4>Balcão Presencial / Atendente</h4>
+                                <p>Servidor registra no sistema com voz/texto</p>
+                            </div>
+                            <div class="channel-stat">8%</div>
+                        </div>
+                    </div>
+                    <div class="qr-promo-box">
+                        <div class="qr-text">
+                            <strong>🏷️ Inovação: QR Code Inteligente</strong>
+                            <span>Cada bairro e prédio público terá um QR Code que direciona a IA já com a localização de GPS pré-configurada!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: OUVIDORIA CIDADÃ & TRIAGEM POR IA -->
+        <section id="tab-ouvidoria" class="tab-content">
+            <div class="ouvidoria-container">
+                <div class="ouvidoria-header-text">
+                    <h2>🤖 Simulador Interativo da Ouvidoria Cidadã com Triagem IA</h2>
+                    <p>Experimente abaixo como o cidadão faz uma manifestação (por Texto, Áudio ou Vídeo) e veja a <strong>Inteligência Artificial categorizar, detectar urgência e gerar resposta e protocolo em segundos</strong>, sem intervenção humana inicial.</p>
+                </div>
+
+                <div class="ouvidoria-grid">
+                    <!-- Simulator Input Panel (Cidadão) -->
+                    <div class="panel simulator-panel">
+                        <div class="panel-header">
+                            <h3>📲 1. Canal do Cidadão (Simulação Ao Vivo)</h3>
+                            <span class="panel-subtitle">Selecione um exemplo ou digite um novo pedido</span>
+                        </div>
+
+                        <div class="sample-scenarios">
+                            <span>Exemplos rápidos:</span>
+                            <button class="btn-sample" onclick="loadSample('buraco')">🕳️ Buraco e risco na via</button>
+                            <button class="btn-sample" onclick="loadSample('remedio')">💊 Falta de remédio no Posto</button>
+                            <button class="btn-sample" onclick="loadSample('iluminacao')">💡 Lâmpada queimada na Praça</button>
+                            <button class="btn-sample" onclick="loadSample('elogio')">👏 Elogio ao atendimento escolar</button>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="citizen-name">Nome do Cidadão (ou Anônimo):</label>
+                            <input type="text" id="citizen-name" value="Maria das Graças Silva" placeholder="Ex: João Souza">
+                        </div>
+
+                        <div class="input-group">
+                            <label>Tipo de Mídia Enviada pelo Cidadão:</label>
+                            <div class="media-type-tabs">
+                                <button class="media-tab active" onclick="setMediaType('texto')" id="media-tab-texto">📝 Texto Escrito</button>
+                                <button class="media-tab" onclick="setMediaType('audio')" id="media-tab-audio">🎙️ Áudio de Voz (Simulado)</button>
+                                <button class="media-tab" onclick="setMediaType('video')" id="media-tab-video">📹 Gravação de Vídeo</button>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="citizen-message">Manifestação do Cidadão:</label>
+                            <textarea id="citizen-message" rows="4" placeholder="Descreva o problema ou solicitação..."></textarea>
+                        </div>
+
+                        <!-- Simulated Audio Player Banner -->
+                        <div id="audio-player-sim" class="audio-sim hidden">
+                            <div class="audio-wave">
+                                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                            </div>
+                            <div class="audio-text">
+                                <strong>Áudio Gravado no WhatsApp (0:34s)</strong>
+                                <small>IA realizando transcrição e análise de entonação vocal...</small>
+                            </div>
+                        </div>
+
+                        <button class="btn-ai-process" onclick="processAIClassification()">
+                            <span class="btn-glow"></span>
+                            🤖 PROCESSAR COM INTELIGÊNCIA ARTIFICIAL
+                        </button>
+                    </div>
+
+                    <!-- AI Output & Classification Panel (Gestão) -->
+                    <div class="panel ai-output-panel">
+                        <div class="panel-header">
+                            <h3>⚡ 2. Diagnóstico Técnico Gerado pela IA</h3>
+                            <span class="panel-subtitle">Pronto para decisão do Prefeito e envio automático à Secretaria</span>
+                        </div>
+
+                        <!-- Loading State -->
+                        <div id="ai-loading" class="ai-loading hidden">
+                            <div class="loader-ring"></div>
+                            <p>Analisando contexto jurídico e técnico, classificando secretaria e formulando resposta oficial...</p>
+                        </div>
+
+                        <!-- Initial Empty State -->
+                        <div id="ai-empty" class="ai-empty">
+                            <div class="empty-icon">👈</div>
+                            <p>Clique em <strong>"PROCESSAR COM INTELIGÊNCIA ARTIFICIAL"</strong> ao lado para ver a magia da automação no Gabinete do Prefeito.</p>
+                        </div>
+
+                        <!-- AI Result Card -->
+                        <div id="ai-result" class="ai-result hidden">
+                            <div class="result-header">
+                                <div class="protocol-badge">PROTOCOLO: <strong id="res-protocol">#INF-2026-9012</strong></div>
+                                <span class="status-badge status-ai">✨ Triado pela IA</span>
+                            </div>
+
+                            <div class="result-grid">
+                                <div class="res-item">
+                                    <span>Secretaria Destino:</span>
+                                    <strong id="res-secretaria" class="highlight-blue">Sec. de Infraestrutura e Obras</strong>
+                                </div>
+                                <div class="res-item">
+                                    <span>Classificação / Assunto:</span>
+                                    <strong id="res-assunto">Manutenção de Via Pública / Buraco</strong>
+                                </div>
+                                <div class="res-item">
+                                    <span>Nível de Urgência:</span>
+                                    <span id="res-urgencia" class="badge-urgencia alta">🔴 ALTA URGÊNCIA (Risco de Acidente)</span>
+                                </div>
+                                <div class="res-item">
+                                    <span>Sentimento / Oposição Detectada:</span>
+                                    <strong id="res-sentimento">⚠️ Cidadão Frustrado - Requer Atenção Rápida</strong>
+                                </div>
+                                <div class="res-item full-width">
+                                    <span>Localização Extraída por IA (GPS / Bairro):</span>
+                                    <strong id="res-local">📍 Bairro Centro - Rua das Flores, em frente ao nº 420</strong>
+                                </div>
+                            </div>
+
+                            <div class="ai-response-preview">
+                                <h4>💬 Resposta Oficial Imediata Gerada pela IA para o Cidadão:</h4>
+                                <div class="response-bubble" id="res-resposta">
+                                    "Olá, Maria! Agradecemos o contato com a Prefeitura. Sua solicitação sobre o buraco na Rua das Flores foi classificada e enviada imediatamente para a equipe técnica da Secretaria de Infraestrutura. Devido ao risco na via, priorizamos seu atendimento sob o protocolo #INF-2026-9012. Você receberá atualizações automáticas por aqui pelo WhatsApp."
+                                </div>
+                            </div>
+
+                            <div class="result-actions">
+                                <button class="btn-dispatch" onclick="dispatchToSecretariat()">
+                                    🚀 Encaminhar para Secretaria & Abrir Ordem de Serviço
+                                </button>
+                                <button class="btn-edit" onclick="alert('Permite ao Prefeito ou Controlador editar a resposta antes do envio, se desejar.')">
+                                    ✏️ Ajustar Parecer
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Live Demands Feed -->
+                <div class="panel live-feed-panel">
+                    <div class="panel-header">
+                        <h3>🕒 Últimas Manifestações Processadas em Tempo Real</h3>
+                        <span class="panel-subtitle">Monitoramento contínuo de entrada de dados no município</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Protocolo</th>
+                                    <th>Cidadão</th>
+                                    <th>Canal</th>
+                                    <th>Secretaria Destino</th>
+                                    <th>Resumo da Demanda</th>
+                                    <th>Urgência</th>
+                                    <th>Status da IA</th>
+                                    <th>Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="live-table-body">
+                                <tr>
+                                    <td><strong>#SAU-8991</strong></td>
+                                    <td>Carlos Eduardo M.</td>
+                                    <td><span class="badge-channel wpp">💬 WhatsApp</span></td>
+                                    <td>🏥 Sec. de Saúde</td>
+                                    <td>Solicitação de vacina antigripal domiciliar para idoso acamado</td>
+                                    <td><span class="badge-urgencia media">🟡 Média</span></td>
+                                    <td><span class="tag-status forwarded">Encaminhado à UBS</span></td>
+                                    <td><button class="btn-table-view" onclick="viewDemandDetails('SAU-8991')">👁️ Ver</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>#EDU-8990</strong></td>
+                                    <td>Ana Paula Souza</td>
+                                    <td><span class="badge-channel qr">🤳 QR Code Escola</span></td>
+                                    <td>🎓 Sec. de Educação</td>
+                                    <td>Elogio à nova merenda escolar e atendimento dos professores</td>
+                                    <td><span class="badge-urgencia baixa">🟢 Baixa (Elogio)</span></td>
+                                    <td><span class="tag-status resolved">Agradecimento Enviado</span></td>
+                                    <td><button class="btn-table-view" onclick="viewDemandDetails('EDU-8990')">👁️ Ver</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>#ILU-8988</strong></td>
+                                    <td>Roberto Dias</td>
+                                    <td><span class="badge-channel web">🌐 Portal Web</span></td>
+                                    <td>💡 Iluminação Pública</td>
+                                    <td>3 postes com lâmpadas apagadas na Praça do Bairro Alvorada</td>
+                                    <td><span class="badge-urgencia media">🟡 Média</span></td>
+                                    <td><span class="tag-status in-progress">Em Execução pela Sec.</span></td>
+                                    <td><button class="btn-table-view" onclick="viewDemandDetails('ILU-8988')">👁️ Ver</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: GESTÃO POR SECRETARIAS (FLUXOS & ROTINAS) -->
+        <section id="tab-secretarias" class="tab-content">
+            <div class="secretarias-container">
+                <div class="panel-header flex-header">
+                    <div>
+                        <h2>🏢 Gestão Integrada de Secretarias & Fluxo de Cobrança</h2>
+                        <p>O Prefeito acompanha em uma tela única o desempenho, gargalos e prazos de cada secretário municipal.</p>
+                    </div>
+                    <div class="sec-filter-buttons">
+                        <button class="btn-sec-filter active" onclick="filterSecretariat('todas')">Todas as Secretarias</button>
+                        <button class="btn-sec-filter" onclick="filterSecretariat('infra')">🚧 Infraestrutura</button>
+                        <button class="btn-sec-filter" onclick="filterSecretariat('saude')">🏥 Saúde</button>
+                        <button class="btn-sec-filter" onclick="filterSecretariat('educacao')">🎓 Educação</button>
+                    </div>
+                </div>
+
+                <!-- Kanban / Workflow Columns -->
+                <div class="kanban-grid">
+                    <!-- Column 1: Triados / Aguardando Secretaria -->
+                    <div class="kanban-col">
+                        <div class="kanban-col-header col-new">
+                            <h3>📌 Pendente de Início (Secretaria)</h3>
+                            <span class="kanban-count" id="count-new">4</span>
+                        </div>
+                        <div class="kanban-cards" id="kanban-col-1">
+                            <div class="kanban-card card-infra" data-sec="infra">
+                                <div class="k-header">
+                                    <span class="k-id">#INF-8995</span>
+                                    <span class="badge-urgencia alta">🔴 Alta</span>
+                                </div>
+                                <h4>Drenagem entupida na Av. Principal</h4>
+                                <p class="k-desc">Risco de alagamento com previsão de chuvas intensas para amanhã.</p>
+                                <div class="k-footer">
+                                    <span>🚧 Infraestrutura</span>
+                                    <small>Aguardando Secretário</small>
+                                </div>
+                                <button class="btn-action-small" onclick="moveCard(this, 'col-2')">▶️ Iniciar Obras</button>
+                            </div>
+
+                            <div class="kanban-card card-saude" data-sec="saude">
+                                <div class="k-header">
+                                    <span class="k-id">#SAU-8994</span>
+                                    <span class="badge-urgencia media">🟡 Média</span>
+                                </div>
+                                <h4>Manutenção de ar-condicionado na UBS Centro</h4>
+                                <p class="k-desc">Pacientes relatando calor intenso na sala de espera de vacinação.</p>
+                                <div class="k-footer">
+                                    <span>🏥 Saúde</span>
+                                    <small>Triado pela IA há 2h</small>
+                                </div>
+                                <button class="btn-action-small" onclick="moveCard(this, 'col-2')">▶️ Iniciar Atendimento</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Em Execução pela Equipe Técnica -->
+                    <div class="kanban-col">
+                        <div class="kanban-col-header col-progress">
+                            <h3>⚙️ Em Execução / Ordem de Serviço Ativa</h3>
+                            <span class="kanban-count" id="count-progress">5</span>
+                        </div>
+                        <div class="kanban-cards" id="kanban-col-2">
+                            <div class="kanban-card card-infra" data-sec="infra">
+                                <div class="k-header">
+                                    <span class="k-id">#INF-8980</span>
+                                    <span class="badge-urgencia alta">🔴 Alta</span>
+                                </div>
+                                <h4>Operação Tapa-Buracos - Bairro Industrial</h4>
+                                <p class="k-desc">Equipe 03 de manutenção no local realizando recorte e asfalto.</p>
+                                <div class="k-footer">
+                                    <span>🚧 Infraestrutura</span>
+                                    <span class="time-elapsed">Em andamento (1 dia)</span>
+                                </div>
+                                <button class="btn-action-small btn-complete" onclick="moveCard(this, 'col-3')">✅ Concluir & Notificar Cidadão</button>
+                            </div>
+
+                            <div class="kanban-card card-edu" data-sec="educacao">
+                                <div class="k-header">
+                                    <span class="k-id">#EDU-8982</span>
+                                    <span class="badge-urgencia baixa">🟢 Baixa</span>
+                                </div>
+                                <h4>Reparo no portão eletrônico da Creche Municipal</h4>
+                                <p class="k-desc">Técnico terceirizado agendado para manutenção do motor de travamento.</p>
+                                <div class="k-footer">
+                                    <span>🎓 Educação</span>
+                                    <span class="time-elapsed">Em andamento (2 dias)</span>
+                                </div>
+                                <button class="btn-action-small btn-complete" onclick="moveCard(this, 'col-3')">✅ Concluir & Notificar Cidadão</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 3: Concluídos e Notificados via IA -->
+                    <div class="kanban-col">
+                        <div class="kanban-col-header col-done">
+                            <h3>🌟 Concluído & Cidadão Notificado no WhatsApp</h3>
+                            <span class="kanban-count" id="count-done">1.295+</span>
+                        </div>
+                        <div class="kanban-cards" id="kanban-col-3">
+                            <div class="kanban-card card-saude" data-sec="saude">
+                                <div class="k-header">
+                                    <span class="k-id">#SAU-8975</span>
+                                    <span class="badge-urgencia baixa">🟢 Concluído</span>
+                                </div>
+                                <h4>Reposição do medicamento Losartana na UBS Sul</h4>
+                                <p class="k-desc">Lote entregue pelo almoxarifado central. Cidadã notificada no celular.</p>
+                                <div class="k-footer">
+                                    <span>🏥 Saúde</span>
+                                    <span class="tag-satisfaction">⭐ 5.0 (Muito Satisfeito)</span>
+                                </div>
+                            </div>
+
+                            <div class="kanban-card card-infra" data-sec="infra">
+                                <div class="k-header">
+                                    <span class="k-id">#ILU-8970</span>
+                                    <span class="badge-urgencia baixa">🟢 Concluído</span>
+                                </div>
+                                <h4>Troca de lâmpada LED na Praça Central</h4>
+                                <p class="k-desc">Substituição por luminária de alta eficiência realizada com sucesso.</p>
+                                <div class="k-footer">
+                                    <span>💡 Iluminação</span>
+                                    <span class="tag-satisfaction">⭐ 4.8 (Agradeceu rápida ação)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: PROGNÓSTICOS & IA ESTRATÉGICA PARA O PREFEITO -->
+        <section id="tab-prognosticos" class="tab-content">
+            <div class="prognostics-container">
+                <div class="ai-brain-header">
+                    <div class="brain-icon">🧠</div>
+                    <div class="brain-text">
+                        <h2>Prognósticos & Inteligência Estratégica para o Prefeito</h2>
+                        <p>Além de responder ao cidadão, a nossa Inteligência Artificial <strong>cruza dados, identifica padrões ocultos, prevê crises e recomenda ações de gestão, orçamentárias e de comunicação política</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="insights-grid">
+                    <!-- Alert 1: Previsão Crítica de Infraestrutura -->
+                    <div class="insight-card border-red">
+                        <div class="insight-header">
+                            <span class="insight-tag tag-alert">🚨 ALERTA DE RISCO POLÍTICO E OPERACIONAL</span>
+                            <span class="insight-time">Gerado pela IA há 45 min</span>
+                        </div>
+                        <h3>Pico de Reclamações de Vias Esburacadas no Bairro Alvorada</h3>
+                        <p>A IA detectou um crescimento de <strong>+180% nas solicitações sobre buracos</strong> no Bairro Alvorada após as últimas chuvas. O sentimento de frustração dos moradores nessa região subiu significativamente nas últimas 72 horas.</p>
+                        <div class="insight-recommendation">
+                            <strong>🎯 Recomendação Prescritiva do Gabinete:</strong>
+                            <p>Determinar envio imediato de um mutirão de recapeamento (Equipe de Obras) para o Bairro Alvorada nesta sexta-feira e autorizar a Assessoria de Comunicação a publicar um vídeo preventivo mostrando as máquinas iniciando os trabalhos.</p>
+                        </div>
+                        <div class="insight-actions">
+                            <button class="btn-insight-action primary" onclick="alert('Ordem emitida para Secretaria de Obras!')">📋 Autorizar Mutirão Imediato</button>
+                            <button class="btn-insight-action secondary" onclick="alert('Alerta enviado ao Secretário de Comunicação!')">📣 Notificar Ascom</button>
+                        </div>
+                    </div>
+
+                    <!-- Alert 2: Oportunidade Positiva na Saúde -->
+                    <div class="insight-card border-emerald">
+                        <div class="insight-header">
+                            <span class="insight-tag tag-success">🌟 OPORTUNIDADE DE RECONHECIMENTO PÚBLICO</span>
+                            <span class="insight-time">Análise Semanal</span>
+                        </div>
+                        <h3>Sucesso Absoluto na Extensão de Horário da UBS Central</h3>
+                        <p>O índice de aprovação captado por áudio e texto subiu para <strong>96% entre pacientes noturnos</strong> da UBS Central. Cidadãos elogiam com frequência o atendimento até 21h instituído na atual gestão.</p>
+                        <div class="insight-recommendation">
+                            <strong>🎯 Recomendação Prescritiva do Gabinete:</strong>
+                            <p>O Prefeito deve visitar a UBS Central na próxima quarta-feira à noite para parabenizar a equipe de profissionais e gravar um pronunciamento agradecendo o empenho dos servidores da Saúde.</p>
+                        </div>
+                        <div class="insight-actions">
+                            <button class="btn-insight-action primary" onclick="alert('Visita adicionada à Agenda Oficial do Prefeito!')">📅 Agendar Visita Oficial</button>
+                        </div>
+                    </div>
+
+                    <!-- Alert 3: Previsão Orçamentária e de Estoque -->
+                    <div class="insight-card border-blue">
+                        <div class="insight-header">
+                            <span class="insight-tag tag-info">📊 PROGNÓSTICO ORÇAMENTÁRIO & CONTROLADORIA</span>
+                            <span class="insight-time">Previsão 60 Dias</span>
+                        </div>
+                        <h3>Otimização de Estoque de Medicamentos e Insumos</h3>
+                        <p>Cruzando o histórico de solicitações da Ouvidoria com o consumo semestral, a IA proê que haverá <strong>pico de demanda por antialérgicos e broncodilatadores</strong> no próximo mês devido à mudança climática no município.</p>
+                        <div class="insight-recommendation">
+                            <strong>🎯 Recomendação Prescritiva do Gabinete:</strong>
+                            <p>Orientar o Controlador e o Secretário de Administração a anteciparem a compra de reposição desses lotes em 15 dias para evitar falta nas farmácias municipais e garantir 100% de abastecimento.</p>
+                        </div>
+                        <div class="insight-actions">
+                            <button class="btn-insight-action primary" onclick="alert('Alerta preventivo enviado ao Departamento de Compras!')">📦 Emitir Alerta de Reposição</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Strategic Summary Table -->
+                <div class="panel strategic-panel">
+                    <div class="panel-header">
+                        <h3>📈 Matriz de Desempenho e Eficiência do Secretariado (KPIs Executivos)</h3>
+                        <span class="panel-subtitle">Monitoramento de metas para reuniões de alinhamento com a gestão</span>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Secretaria Municipal</th>
+                                <th>Titular / Secretário(a)</th>
+                                <th>Demandas no Mês</th>
+                                <th>Taxa de Solução</th>
+                                <th>Tempo Médio de Resposta</th>
+                                <th>Avaliação Cidadã (IA)</th>
+                                <th>Termômetro de Gestão</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>🚧 Infraestrutura & Obras</strong></td>
+                                <td>Eng. Marcos Oliveira</td>
+                                <td>622</td>
+                                <td>84,2%</td>
+                                <td>18 horas</td>
+                                <td>⭐ 4.5 / 5.0</td>
+                                <td><span class="tag-status forwarded">⚡ Alta Demanda</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>🏥 Saúde & Vigilância</strong></td>
+                                <td>Dra. Beatriz Santos</td>
+                                <td>415</td>
+                                <td>91,0%</td>
+                                <td>6 horas</td>
+                                <td>⭐ 4.8 / 5.0</td>
+                                <td><span class="tag-status resolved">🟢 Excelência</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>🎓 Educação & Esportes</strong></td>
+                                <td>Prof. Roberto Nogueira</td>
+                                <td>222</td>
+                                <td>94,5%</td>
+                                <td>8 horas</td>
+                                <td>⭐ 4.9 / 5.0</td>
+                                <td><span class="tag-status resolved">🟢 Excelência</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>💡 Iluminação & Serviços</strong></td>
+                                <td>Carlos Alberto Rocha</td>
+                                <td>148</td>
+                                <td>88,0%</td>
+                                <td>12 horas</td>
+                                <td>⭐ 4.7 / 5.0</td>
+                                <td><span class="tag-status in-progress">🟡 Estável</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal: Resumo Executivo para Impressão/Apresentação -->
+    <div id="report-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📑 Relatório Executivo de Gestão - SIGI GOV IA</h3>
+                <button class="btn-close-modal" onclick="closeReportModal()">✖</button>
+            </div>
+            <div class="modal-body" id="printable-area">
+                <div class="report-header-print">
+                    <h4>GABINETE DO PREFEITO — RELATÓRIO DE INTELIGÊNCIA CIDADÃ</h4>
+                    <p>Período de Análise: Julho/2026 | Sistema Integrado SIGI & Ouvidoria 360°</p>
+                </div>
+                <hr>
+                <div class="report-section">
+                    <h5>1. Destaques Gerais da Operação</h5>
+                    <ul>
+                        <li><strong>Total de Manifestações Registradas:</strong> 1.482 (+14% de engajamento do cidadão)</li>
+                        <li><strong>Índice Global de Resolução:</strong> 87,4% (Acima da meta estipulada de 85%)</li>
+                        <li><strong>Tempo de Triagem com IA:</strong> 12 segundos (Redução drástica de burocracia)</li>
+                        <li><strong>Satisfação Cidadã (Sentimento IA):</strong> 92% de aprovação no retorno das demandas</li>
+                    </ul>
+                </div>
+                <div class="report-section">
+                    <h5>2. Principais Direcionamentos para as Secretarias</h5>
+                    <p>A Secretaria de Infraestrutura concentra 42% dos chamados no mês, com foco em manutenção viária no Bairro Centro e Alvorada. A Secretaria de Saúde apresenta a melhor avaliação contínua (NPS 4.8/5.0).</p>
+                </div>
+                <div class="report-section">
+                    <h5>3. Recomendações Prioritárias da IA para o Prefeito</h5>
+                    <p>1. Autorizar mutirão de recapeamento preventivo nas vias com maior índice de chamados para neutralizar críticas da oposição.<br>
+                    2. Divulgar nas redes da Prefeitura o índice de aprovação da extensão noturna dos Postos de Saúde.</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-print" onclick="window.print()">🖨️ Imprimir / Exportar PDF</button>
+                <button class="btn-close-btn" onclick="closeReportModal()">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>
